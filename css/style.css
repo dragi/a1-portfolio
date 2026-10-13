@@ -1,0 +1,290 @@
+/*
+  Color palette (cool charcoal + blue):
+    #0e1116  deepest charcoal  (nav bar, footer)
+    #151a21  charcoal          (page background)
+    #1c222c  raised charcoal   (cards, alternate sections)
+    #2a3340  slate gray        (borders)
+    #e8ecf2  off-white         (main text)
+    #a3adbb  cool gray         (secondary text)
+    #5aa9ff  bright blue       (accent, links)
+*/
+
+/* ---------- Base page ---------- */
+
+/* Hide the scrollbar (pages still scroll normally). This also stops
+   short pages like Contact from shifting sideways compared to long ones. */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none; 
+}
+
+body {
+  background-color: #151a21;
+  color: #e8ecf2;
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  /* Push the footer to the bottom on short pages */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Rokkitt", Rockwell, Georgia, serif;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+h1 {
+  font-size: 3rem;
+  letter-spacing: -0.02em;
+}
+
+/* Short accent bar under section headings */
+.section-title::after,
+.page-title::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.6rem;
+  background-color: #5aa9ff;
+  border-radius: 2px;
+}
+
+a {
+  color: #5aa9ff;
+}
+
+a:hover {
+  color: #8cc4ff;
+}
+
+/* Clear keyboard focus ring for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #5aa9ff;
+  outline-offset: 3px;
+}
+
+/* ---------- Navigation bar ---------- */
+
+.site-nav {
+  background-color: #0e1116;
+  border-bottom: 2px solid #5aa9ff;
+}
+
+.site-nav .navbar-brand {
+  font-family: "Rokkitt", Rockwell, Georgia, serif;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.site-nav .nav-link {
+  color: #a3adbb;
+  font-weight: 400;
+}
+
+.site-nav .nav-link:hover {
+  color: #ffffff;
+}
+
+/* Highlights the page you are currently on */
+.site-nav .nav-link.active {
+  color: #5aa9ff;
+}
+
+/* ---------- Home page: intro ---------- */
+
+.hero {
+  padding: 5rem 0;
+}
+
+.hero .lead {
+  color: #a3adbb;
+  max-width: 34rem;
+}
+
+.headshot {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  border: 4px solid #5aa9ff;
+}
+
+.social-links a {
+  color: #e8ecf2;
+  font-size: 2rem;
+  margin: 0 0.5rem;
+}
+
+.social-links a:hover {
+  color: #5aa9ff;
+}
+
+/* Alternating background bands on the home page */
+.band {
+  padding: 4rem 0;
+}
+
+.band-alt {
+  background-color: #1c222c;
+}
+
+/* Accent outlined button */
+.btn-accent {
+  color: #5aa9ff;
+  border: 2px solid #5aa9ff;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+}
+
+.btn-accent:hover {
+  background-color: #5aa9ff;
+  color: #0e1116;
+}
+
+/* ---------- Projects page ---------- */
+
+.project-card {
+  background-color: #1c222c;
+  border: 1px solid #2a3340;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.project-card .project-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Logos sit on a white panel instead of being cropped */
+.project-card .project-img-logo {
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 1.5rem;
+}
+
+.project-card .project-title {
+  font-size: 1.35rem;
+}
+
+.project-card p {
+  color: #a3adbb;
+  font-size: 0.98rem;
+}
+
+.project-card .tech-heading {
+  font-size: 0.95rem;
+  color: #e8ecf2;
+  margin-bottom: 0.5rem;
+}
+
+/* Tech stack items shown as small pills */
+.project-card .tech-stack li {
+  background-color: #151a21;
+  border: 1px solid #5aa9ff;
+  color: #5aa9ff;
+  font-size: 0.8rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+}
+
+/* The GitHub logo is black, so flip it to white on the dark card */
+.project-card .github-link img {
+  filter: invert(1);
+}
+
+.project-card .github-link:hover img {
+  opacity: 0.75;
+}
+
+/* ---------- Contact page ---------- */
+
+.contact-list li {
+  background-color: #1c222c;
+  border-left: 4px solid #5aa9ff;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.contact-list .bi {
+  color: #5aa9ff;
+  font-size: 1.5rem;
+  margin-right: 0.75rem;
+}
+
+.contact-list .contact-label {
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+/* Contact info is not italic like the default <address> */
+address {
+  font-style: normal;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background-color: #0e1116;
+  color: #a3adbb;
+  padding: 1.5rem 0;
+  border-top: 1px solid #2a3340;
+  font-size: 0.9rem;
+}
+
+/* ---------- Small screens (phones) ---------- */
+
+@media (max-width: 767.98px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero {
+    padding: 3rem 0;
+    text-align: center;
+  }
+
+  .hero .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Center the accent bar when the text is centered */
+  .hero .page-title::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .headshot {
+    width: 180px;
+    height: 180px;
+  }
+
+  .band {
+    padding: 3rem 0;
+    text-align: center;
+  }
+
+  .band .section-title::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Keep card text left-aligned inside centered sections */
+  .band .project-card {
+    text-align: left;
+  }
+}

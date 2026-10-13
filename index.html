@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 
 <!--
 WRITTEN BY: Dragan Kupenov
@@ -10,49 +10,122 @@ EMAIL: dkupenov@gmail.com
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Dragan Kupenov">
-  <meta name="description" content="Portfolio">
-   <!-- you would link to an external stylesheet here! -->
-   <!-- you would also link to Bootstrap here! -->
+  <meta name="description" content="Portfolio of Dragan Kupenov, computer science student at UC Irvine">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
   <title>Dragan Kupenov</title>
 </head>
 <body>
-  
+
   <header>
-    <nav>
-      <a href="index.html">About Me</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
+    <nav class="navbar navbar-expand-md site-nav" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Dragan Kupenov</a>
+        <!-- Menu button that only appears on small screens -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">About Me</a></li>
+            <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
   <main>
-    <section>
-      <div>
-        <img src="img/headshot.jpg" alt="Headshot of Dragan K.">
+    <!-- Intro: photo and text side by side on desktop, stacked on phones -->
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-md-5 text-center">
+            <img src="img/headshot.jpg" alt="Headshot of Dragan K." class="headshot rounded-circle img-fluid">
+            <div class="social-links mt-3">
+              <a href="https://github.com/dragi"><i class="bi bi-github" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+              <a href="https://www.linkedin.com/in/dragan-k"><i class="bi bi-linkedin" aria-hidden="true"></i><span class="visually-hidden">LinkedIn</span></a>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <h1 class="page-title">Dragan Kupenov</h1>
+            <p class="lead mt-4">Hi, I'm Dragan. I'm a third year computer science student at UC Irvine interested in AI and machine learning.</p>
+          </div>
+        </div>
       </div>
-      <div>
-        <h1>Dragan Kupenov</h1>
-        <p>Hi, I'm Dragan. I'm a third year computer science student at UC Irvine interested in AI and machine learning.</p>
-      </div>
     </section>
-  
-    <section>
-      <h2>Featured projects</h2>
-      <a href="projects.html">See all projects</a>
-    </section>
-  
-    <section>
-      <h2>Get in touch</h2>
-      <p>Feel free to reach out!</p>
-      <a href="contact.html">Contact me</a>
-    </section>
-  
 
+    <section class="band band-alt">
+      <div class="container">
+        <h2 class="section-title mb-4">Featured projects</h2>
+
+        <!-- Same cards as projects.html. If you edit a project, update it in both files. -->
+        <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+          <div class="col">
+            <article class="card project-card h-100">
+              <img src="img/nba-score.jpg" alt="Basketball going through hoop" class="card-img-top project-img">
+              <div class="card-body d-flex flex-column">
+                <h3 class="project-title">NBA Scoring Prediction Engine</h3>
+                <p>End-to-end ML app that predicts an NBA player's next-game points from recent form, opponent defense, and rest. Trained on ~51,000 player-games with leakage-safe rolling features, reaching ~4.7 MAE, and served through an interactive Streamlit app.</p>
+                <h4 class="tech-heading">Tech stack</h4>
+                <ul class="tech-stack list-unstyled d-flex flex-wrap gap-2">
+                  <li>Python</li>
+                  <li>pandas</li>
+                  <li>scikit-learn</li>
+                  <li>nba_api</li>
+                  <li>pytest</li>
+                </ul>
+                <a href="https://github.com/dragi/nba-points-predictor" class="github-link mt-auto">
+                  <img src="img/github-icon.svg" alt="View NBA Scoring Prediction Engine on GitHub" width="32" height="32">
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="card project-card h-100">
+              <img src="img/search-engine.jpg" alt="Magnifying glass next to computer" class="card-img-top project-img">
+              <div class="card-body d-flex flex-column">
+                <h3 class="project-title">Full-Text Search Engine</h3>
+                <p>Full-stack search engine with a retrieval pipeline built from scratch: tokenization, an in-memory inverted index, and TF-IDF ranking. Served through a FastAPI REST backend and a React search UI with highlighted snippets, demoed over a ~5,000-document Simple English Wikipedia subset.</p>
+                <h4 class="tech-heading">Tech stack</h4>
+                <ul class="tech-stack list-unstyled d-flex flex-wrap gap-2">
+                  <li>Python</li>
+                  <li>FastAPI</li>
+                  <li>React</li>
+                  <li>TypeScript</li>
+                  <li>pytest</li>
+                </ul>
+                <a href="https://github.com/dragi/full-text-search-engine" class="github-link mt-auto">
+                  <img src="img/github-icon.svg" alt="View Full-Text Search Engine on GitHub" width="32" height="32">
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <a href="projects.html" class="btn btn-accent">See all projects</a>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <h2 class="section-title mb-4">Get in touch</h2>
+        <p>Feel free to reach out!</p>
+        <a href="contact.html" class="btn btn-accent">Contact me</a>
+      </div>
+    </section>
   </main>
-  
-  <footer>
-    <p>&copy; 2026 Dragan Kupenov</p>
+
+  <footer class="site-footer">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2026 Dragan Kupenov</p>
+    </div>
   </footer>
 
+  <!-- Bootstrap JavaScript: makes the phone menu button open and close -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
