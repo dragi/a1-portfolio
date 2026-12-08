@@ -1,4 +1,4 @@
---Readme document for Dragan Kupenov, dkupenov@uci.edu
+--Readme document--
 
 A reminder on academic integrity, as described in the syllabus.
 
